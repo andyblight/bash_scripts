@@ -16,7 +16,7 @@ add-alias ()
 
 PATH=$HOME/bin:$PATH
 
-# Colour prompt 
+# Colour prompt
 # User specific aliases and functions
 source /usr/lib/git-core/git-sh-prompt
 
@@ -24,9 +24,7 @@ source /usr/lib/git-core/git-sh-prompt
 if [ "$TERM" == "xterm" ] || [ "$TERM" == "screen" ] || [ $TERM == "xterm-256color" ]; then
     #TERM=xterm-256color
 
-    # Bash prompt
     # Colours:
-    txtpur='\e[0;35m' # Purple
 
     # using tput commands
     FGBLK=$( tput setaf 0 ) # 000000
@@ -52,7 +50,10 @@ if [ "$TERM" == "xterm" ] || [ "$TERM" == "screen" ] || [ $TERM == "xterm-256col
     UNDER=$( tput smul )
     REVRS=$( tput rev )
 
-    export PS1="\[$BOLDM\]\[$FGGRN\]\u@\h\[$txtpur\]\[$BOLDM\] \w\[$FGRED\]\$(__git_ps1 \(%s\))\[$FGGRN\]\$ \[$RESET\]"
+    # Bash prompt colour
+    txtcol='\e[0;34m' # Blue
+
+    export PS1="\[$BOLDM\]\[$FGGRN\]\u@\h\[$txtcol\]\[$BOLDM\] \w\[$FGRED\]\$(__git_ps1 \(%s\))\[$FGGRN\]\$ \[$RESET\]"
 else
     export PS1="\u@\h \w\$(__git_ps1 \(%s\))\$ "
 fi
